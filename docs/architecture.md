@@ -1,23 +1,29 @@
-# Stratus Architecture
+# From a request to a commit
 
-Stratus runs as a local background service on `127.0.0.1` alongside stock T3 Code. T3 provides chat streaming, provider adapters, git worktrees, and checkpoints. Stratus adds the local control plane that turns those sessions into a tracked engineering pipeline.
+[Stratus](../README.md) runs a local service alongside T3 Code. Your chat starts a job and reports the result. The service keeps track of the job in a local SQLite database and gives the builder a separate Git worktree.
 
-## Core design choices
+Here’s how a change moves through a project with tests and a required review.
 
-1. **Built on top of T3 Code.** Stratus attaches to stock T3 Code over local interfaces and leaves upstream provider adapters and editor plumbing untouched.
-2. **State stored on disk.** Every task's owner constraints, plan, check outcomes, and ruled-out attempts sit in a local SQLite database and repository notes files. When a session compacts or rotates, the next worker loads the exact saved state.
-3. **Code-enforced invariants.** Any rule a machine can check runs as code. Repeated failures turn into permanent repository checks so the same mistake stops recurring.
-4. **Clear owner boundary.** Routine reviewed work can merge automatically (or hold for manual merge via one setting). Design direction, spending money, releases, credential grants, deleting live data, and killing runaway sessions always require owner confirmation.
+<p align="center"><img src="how-a-job-moves.svg" width="480" alt="After the request, an agent builds the change. Failed checks or review findings return it to the builder. You may need to confirm the start or approve the result before the commit."></p>
 
-## System components
+## What gets checked
 
-- **Local daemon (`stratusd`):** Single-writer SQLite database on loopback `127.0.0.1` handling dispatch tickets, per-account weekly quota caps, hold-back reserves, and off-by-default paid API locks.
-- **Role-based model staffing:** Separates planning, implementation, independent review, and volume checks across signed-in providers. Real builds and high-risk changes require a fresh reviewer from a second model family when multiple providers are configured.
-- **Fail-closed verification policies:** Repositories can commit a policy file listing high-risk folders, required invariants, and manual-merge paths. Missing or unreadable policies fail closed at the highest risk tier.
-- **Loop and runaway protection:** Tracks repeating tool errors and oscillating file edits across turns, pausing stuck jobs automatically. A process-tree stop command terminates live provider sessions without closing user terminals or editor windows.
-- **Local-only restricted routing:** Private client work, security audits, and credential-bearing jobs refuse cloud fallback at every hop.
-- **Local outcome tracking:** Each finished job writes a scrubbed local outcome record (checks passed, review rounds, wall time, and post-landing survival) used to detect model quality drops and calibrate time estimates.
+Stratus runs checks that fit the change and looks for a full project check to run before committing. If it can’t find a test command, a review can still go ahead. Check the report in your chat to see which commands actually ran.
 
-## Platforms
+When review is required, a fresh agent compares the change with your request. Stratus prefers a reviewer from another provider when one is available. A failed check or a review finding sends the work back to the builder. If the job stops, the chat explains why.
 
-Built in TypeScript on Node.js with a local SQLite backend for Windows, macOS (Apple Silicon and Intel), and Linux.
+## When you decide
+
+Stratus can start a coding job automatically. It may ask you to confirm the request first, for example when it starts from a reported problem.
+
+You review screen changes before they go into the project. Stratus also asks when automatic landing is off or it can’t read the project rules. You can accept the result, ask for changes or stop the job.
+
+Publishing a release, spending money, granting access or deleting live data needs separate permission.
+
+## Where the work goes
+
+In a Git project, the builder starts from the last commit. Commit any edits you want it to see first. In a plain folder, Stratus starts a Git history and saves a first version.
+
+Once the required checks and approvals pass, Stratus can commit to the main branch. If that branch tracks GitHub, it can also push the commit. For a local [first job](../README.md#first-job), use a project with no GitHub remote.
+
+Your provider receives the prompts and project context its agents use. The service keeps job state on your computer.

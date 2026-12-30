@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="544" viewBox="0 0 360 408" role="img" aria-labelledby="title desc">
+<title id="title">How a job with a project check and review reaches your main branch</title>
+<desc id="desc">Follow the middle column down from request to commit. A failed check or review sends the change back to the builder. Stratus asks you to confirm the start or approve the result only when needed.</desc>
+<style>
+  svg {
+    color-scheme: light dark;
+    --canvas: #f8faff; --panel: #ffffff; --ink: #162339; --soft: #495b74;
+    --line: #637591; --edge: #788aa6; --tint: #e7efff; --accent: #3b6bd6; --label: #2856bc;
+    font: 16px system-ui, "Segoe UI", sans-serif;
+    max-width: 100%; height: auto;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --canvas: #0f131c; --panel: #181d28; --ink: #f0f5ff; --soft: #b5c4db;
+      --line: #94a7c4; --edge: #7387a7; --tint: #1b2a46; --accent: #7ea6f7; --label: #a5c3ff;
+    }
+  }
+  [data-node] rect { fill: var(--panel); stroke: var(--edge) }
+  [data-node] text { fill: var(--ink); text-anchor: middle; font-weight: 600 }
+  [data-node] .sub, [data-edge] text { fill: var(--soft); font-size: 15px; font-weight: 400 }
+  .choice rect { fill: var(--tint); stroke: var(--accent) }
+  .choice text { fill: var(--label) }
+  [data-edge] path { stroke: var(--line); stroke-width: 1.6; fill: none; marker-end: url(#arrow) }
+</style>
+<defs>
+  <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path fill="var(--line)" d="M0 0 8 4 0 8Z"/>
+  </marker>
+</defs>
+<rect width="360" height="408" rx="8" fill="var(--canvas)"/>
+<g data-edge="ask:build"><path d="M164 68V100"/><text x="176" y="88">job</text></g>
+<g data-edge="build:check"><path d="M164 148V180"/><text x="176" y="168">change</text></g>
+<g data-edge="check:review"><path d="M164 228V260"/><text x="176" y="248">checks pass</text></g>
+<g data-edge="review:land"><path d="M164 308V340"/><text x="176" y="328">review passes</text></g>
+<g data-edge="check:build">
+  <path d="M88 204H32Q24 204 24 196V140Q24 132 32 132H88"/>
+  <text x="32" y="164">failed<tspan x="32" dy="16">test</tspan></text>
+</g>
+<g data-edge="review:build">
+  <path d="M88 284H16Q8 284 8 276V120Q8 112 16 112H88"/>
+  <text x="16" y="240">changes<tspan x="16" dy="16">needed</tspan></text>
+</g>
+<g data-edge="ask:start"><path d="M240 44H264"/></g>
+<g data-edge="start:build"><path d="M308 68V116Q308 124 300 124H240"/><text x="248" y="108">yes</text></g>
+<g data-edge="review:approve"><path d="M240 284H264"/></g>
+<g data-edge="approve:land"><path d="M308 308V356Q308 364 300 364H240"/><text x="260" y="348">yes</text></g>
+
+<g data-node="ask"><rect x="88" y="20" width="152" height="48" rx="8"/><text x="164" y="40">Your request</text><text class="sub" x="164" y="58">In T3 Code</text></g>
+<g data-node="start" class="choice"><rect x="264" y="20" width="88" height="48" rx="8"/><text x="308" y="40">Start?</text><text class="sub" x="308" y="58">If needed</text></g>
+<g data-node="build"><rect x="88" y="100" width="152" height="48" rx="8"/><text x="164" y="120">Build</text><text class="sub" x="164" y="138">In a separate copy</text></g>
+<g data-node="check"><rect x="88" y="180" width="152" height="48" rx="8"/><text x="164" y="200">Check</text><text class="sub" x="164" y="218">Run project tests</text></g>
+<g data-node="review"><rect x="88" y="260" width="152" height="48" rx="8"/><text x="164" y="280">Review</text><text class="sub" x="164" y="298">By a fresh agent</text></g>
+<g data-node="approve" class="choice"><rect x="264" y="260" width="88" height="48" rx="8"/><text x="308" y="280">Approve?</text><text class="sub" x="308" y="298">If needed</text></g>
+<g data-node="land"><rect x="88" y="340" width="152" height="48" rx="8"/><text x="164" y="360">Commit</text><text class="sub" x="164" y="378">On the main branch</text></g>
+</svg>

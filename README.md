@@ -1,66 +1,40 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="brand/hero-light.png">
-    <img alt="Stratus — Local-first engineering control plane" src="brand/hero-light.png" width="540">
-  </picture>
-</p>
-
-<p align="center"><b>English</b> | <a href="README.ru.md">Русский</a></p>
+<h1 align="center"><img src="docs/assets/readme-header.svg" width="960" alt="Stratus — Autopilot for T3 Code"></h1>
 
 <p align="center">
-  <img src="brand/badge-status.png" alt="status: private beta" height="20">
-  <img src="brand/badge-license.png" alt="license: source-available (beta)" height="20">
-  <img src="brand/badge-platforms.png" alt="platforms: Windows, macOS, Linux" height="20">
+  <a href="#beta-availability"><strong>Private beta</strong></a> ·
+  <a href="docs/architecture.md">How it works</a> ·
+  <a href="#first-job">First job</a> ·
+  <a href="README.ru.md" lang="ru">Русский</a>
 </p>
 
-<p align="center">
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#what-the-backend-enforces">What the backend enforces</a> ·
-  <a href="docs/architecture.md">Architecture</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="SECURITY.md">Security</a>
-</p>
+Describe a change in [T3 Code](https://github.com/pingdotgg/t3code) with **Autopilot** on. An agent builds it in a separate copy of your project. Stratus runs your project checks, asks a fresh agent to review the change when needed and sends failures back to the builder.
 
-Stratus is a local-first engineering control plane for AI coding agents on Windows, macOS, and Linux. Running alongside stock T3 Code, it organizes your coding models into separate engineering roles (planning, implementation, design, QA, independent code review, and security) tracked from one Work screen and governed by deterministic local code.
+You get the result in the same chat, including what changed, what passed and what’s still open.
 
-## Why Stratus exists
+> Turn my Git history into a 3D city. Let me rewind it and see which files changed together.
 
-Most AI coding tools work as a black box inside a single chat thread: the model edits files, claims its own checks passed, drifts when context fills up, and leaves you checking everything by hand.
+![Git City demo showing files as buildings. Selecting a file lights up the other files that changed in the same commits.](docs/assets/git-city.png)
 
-Stratus moves coordination, verification, and safety out of the prompt and into a local backend on your machine. You operate like the head of an engineering organization: you set goals, approve design calls, and watch every active job move across stages on one Work screen, while the backend enforces the rules between every step.
+## Beta availability
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/pipeline-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="brand/pipeline-light.png">
-    <img alt="Stratus pipeline: Triage and Plan, Build, Verify and Review, Land and Learn" src="brand/pipeline-light.png" width="880">
-  </picture>
-</p>
+Stratus is in private beta. The source and installers aren’t public yet. To hear when the first [release](https://github.com/stratus-app/stratus/releases) is available, select **Watch → Custom → Releases** at the top of this repository.
 
-## How it works
+You’ll need a working T3 Code chat with Claude, Codex or Antigravity. Stratus runs on your computer. Your provider receives the prompts and project context its agents use.
 
-1. **From idea to settled architecture.** You bring the idea or problem. Stratus sizes the work, writes the architecture spec, records technical trade-offs on disk, wires up the repository checks and structure for the language stack, and asks you only for owner calls. Every project starts with a documented engineering foundation where each technical decision has a clear written reason.
-2. **Isolated building across your subscriptions.** Stratus reads the coding tools already signed in on your machine (Claude Code, Codex, Antigravity, and local models) and assigns each role to the strongest fit while pacing weekly account limits and keeping paid API usage off by default. Each active build runs in its own isolated copy of the repository.
-3. **Independent verification and review.** Real tests, typechecks, and repository checks run from files the coding agent cannot modify. Passing changes go to a fresh reviewer from a second model family before anything merges.
-4. **Tracked outcomes on one Work screen.** Plans, owner decisions, test evidence, and ruled-out attempts stay on disk. Long tasks hand off cleanly to fresh sessions without losing your instructions, and Stratus tracks whether landed changes stay healthy days later.
+## First job
 
-## What the backend enforces
+If you have beta access, open a project with tests in T3 Code. Select **Autopilot** in the message box and try a change you can check in one file.
 
-- **Deterministic done gates:** Code merges only when automated checks and independent review pass. If changes in an area start breaking or reverting, Stratus pauses automatic merging for that area until the root cause is fixed and covered by a permanent check.
-- **Loop and spend limits:** Stuck agents are halted automatically when they repeat the same errors or edit loops, and each account's quota pool stays isolated.
-- **Strict local boundaries:** Dangerous commands are blocked before execution, runaway agent processes can be killed cleanly without touching your editor or terminals, and private or restricted work stays strictly on local models with zero cloud fallback.
-- **Owner-only calls:** Design direction, spending money, releases, credential access, and deleting live data always wait for explicit owner approval. You can also switch manual merge approval on at any time.
+> Add a section to the README that explains how to run the tests. Check the command first. Only change the README.
 
-For technical details on the local daemon, SQLite store, and T3 integration, see [docs/architecture.md](docs/architecture.md).
+When the chat says **Landed**, open the commit and compare the instructions with the command the agent ran. For a local trial, use a project without a GitHub remote. Stratus can push the finished commit if your main branch tracks GitHub.
 
-## Beta status
+Stay in **Chat** to work through an idea. Switch to **Autopilot** when you know what you want to change. For a screen change, you [review the result](docs/architecture.md#when-you-decide) before it goes into the project.
 
-Stratus is in private beta for Windows, macOS (Apple Silicon and Intel), and Linux, running on top of stock T3 Code with no upstream fork.
+## Contribute
 
-This repository is the public home for Stratus documentation, architecture notes, issue tracking, security reporting, and upcoming beta releases (installers, checksums, and benchmarks against stock T3). Source code stays private during beta.
+Found a gap in the docs? [Suggest an edit](https://github.com/stratus-app/stratus/edit/main/README.md) or open a pull request. Beta testers can [report a bug](https://github.com/stratus-app/stratus/issues/new/choose) with steps to reproduce it. [Report security issues privately](SECURITY.md).
 
-## Contact
+## License and credits
 
-- Security reports: see [SECURITY.md](SECURITY.md)
-- General contact: [martirosian.tigr@gmail.com](mailto:martirosian.tigr@gmail.com)
+Stratus uses the [MIT License](LICENSE). It builds on [T3 Code](https://github.com/pingdotgg/t3code) by T3 Tools Inc., also [licensed under MIT](https://github.com/pingdotgg/t3code/blob/main/LICENSE).
